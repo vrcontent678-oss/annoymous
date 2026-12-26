@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Annoymous</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="dialog.css">
+<script src="dialog.js" defer></script>
+</head>
+<body>
+<div id="drag"></div>
+<form id="card" role="alertdialog" aria-modal="true" aria-labelledby="title" aria-describedby="text" hidden>
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <label id="block" class="check"><input id="block-box" type="checkbox"><span>Block more pop-ups from this page</span></label>
+  <div id="buttons">
+    <button id="cancel" type="button" class="btn">Cancel</button>
+    <button id="ok" class="btn main"></button>
+  </div>
+</form>
+</body>
+</html>

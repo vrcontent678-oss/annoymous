@@ -1,0 +1,20 @@
+# Only what is listed here goes into the repository. Everything else stays out,
+# above all UserData, which holds real profiles, cookies and logins.
+/*
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/README.md
+!/DEVELOPMENT.md
+!/package.json
+!/package-lock.json
+!/build/
+!/resources/
+!/src/
+!/test/
+UserData/
+.dev-data/
+node_modules/
+*.dat
+*.log
+*.lnk

@@ -1,0 +1,3 @@
+{ "manifest_version": 3, "name": "Probe", "version": "1.0", "permissions": ["storage", "tabs", "cookies", "nativeMessaging", "contextMenus"], "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "bg.js" }, "action": { "default_popup": "popup.html", "default_title": "Probe button" }, "options_ui": { "page": "options.html", "open_in_tab": true },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"] }] }

@@ -23,4 +23,8 @@ Download `Annoymous-Setup.exe` from Releases and run it. You don't need admin ri
 
 Anonymity is off until you turn it on, and any site you log in to still knows who you are. The browser doesn't update itself, so get new versions from Releases. If your safety depends on staying anonymous, use Tor Browser.
 
+## Source code
+
+Annoymous is open source under the [Mozilla Public License 2.0](LICENSE). How it works, its limits and how to build it are in [DEVELOPMENT.md](DEVELOPMENT.md).
+
 And yes, we know how it's spelled.

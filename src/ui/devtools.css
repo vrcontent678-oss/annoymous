@@ -1,0 +1,68 @@
+/* Uses the colours and controls of ui.css. */
+body { background: var(--moss-dark) }
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+.code, .code input, .code textarea { font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; line-height: 1.6 }
+.icon.on { color: var(--me) }
+.btn { height: 28px; background: var(--line); flex: none }
+input[type=text], textarea, select { height: 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--pine); padding: 0 9px; user-select: text; min-width: 0 }
+input::placeholder, textarea::placeholder { color: var(--muted) }
+#edge { position: fixed; z-index: 5; left: 0; top: 0; bottom: 0; width: 6px; cursor: col-resize; touch-action: none }
+#edge:hover, #edge:focus-visible { background: var(--me); outline: 0 }
+[data-dock=bottom] #edge { bottom: auto; right: 0; width: auto; height: 6px; cursor: row-resize }
+#bar { flex: none; display: flex; align-items: center; gap: 4px; padding: 8px 8px 6px 12px }
+#views { flex: 1; min-width: 0; display: flex; gap: 2px; overflow: hidden }
+#views button { height: 32px; padding: 0 12px; border-radius: 9px; color: var(--muted); font-weight: 600; white-space: nowrap }
+#views button:hover { color: var(--text) } #views [aria-selected=true] { background: var(--raised); color: var(--text) }
+#views b { margin-left: 6px; padding: 0 5px; border-radius: 7px; background: var(--warn); color: var(--pine); font-size: 11px }
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column }
+.tools { flex: none; display: flex; align-items: center; gap: 8px; padding: 2px 12px 8px } .tools input[type=text] { flex: 1 } .tools .check { align-items: center; white-space: nowrap } .tools .check input { margin: 0 }
+#found { color: var(--muted); white-space: nowrap } #found:empty { display: none }
+.cols { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line) } .cols > :first-child { flex: 3; min-width: 0; overflow: auto } .cols > aside { flex: 2; min-width: 0; overflow: auto; border-left: 1px solid var(--line); padding: 10px 12px }
+[data-dock=right] .cols { flex-direction: column } [data-dock=right] .cols > aside { border-left: 0; border-top: 1px solid var(--line) }
+
+/* Elements */
+#tree { padding: 6px 0; outline: 0; background: var(--pine) }
+.line { padding: 0 10px 0 calc(var(--d) * 14px + 20px); white-space: pre-wrap; overflow-wrap: anywhere; position: relative }
+.line:hover { background: var(--moss-dark) } .line.sel { background: var(--raised) } #tree:focus .line.sel { box-shadow: inset 2px 0 var(--me) }
+.arrow { position: absolute; left: calc(var(--d) * 14px + 4px); width: 16px; text-align: center; color: var(--muted) }
+.tag { color: var(--me) } .attr { color: #9fd0ee } .val { color: #f3d58c } .dim { color: var(--muted) }
+#tree textarea { display: block; width: 100%; height: 160px; resize: vertical; white-space: pre-wrap; padding: 8px }
+#styles h3 { font-size: 12px; margin: 16px 0 6px; color: var(--muted); font-weight: 600 } #styles h3:first-child { margin-top: 0 }
+.rule { padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere }
+.rule header { display: flex; justify-content: space-between; gap: 10px } .rule header .dim { font: 11px "Segoe UI", sans-serif; text-align: right; flex: none; max-width: 45% }
+.decl { display: flex; align-items: baseline; gap: 6px; padding-left: 2px } .decl input[type=checkbox] { accent-color: var(--me); width: 12px; height: 12px; margin: 0; flex: none; translate: 0 2px }
+.decl .edit { text-align: left; user-select: text } .decl .edit:hover { background: var(--raised) } .decl input[type=text] { height: 22px; flex: 1 }
+.off { text-decoration: line-through; opacity: .55 }
+.add { color: var(--muted) } .add:hover { color: var(--text) }
+.box { font-size: 11px; text-align: center; border-radius: 8px; padding: 2px 8px 4px; border: 1px dashed var(--line); color: var(--muted) } .box .box { margin: 2px 14px } .box b { color: var(--text) } .box .side { display: flex; justify-content: space-between; align-items: center } .box .side > .box { flex: 1 }
+.pairs { display: grid; grid-template-columns: minmax(90px, 2fr) 3fr; gap: 1px 12px; overflow-wrap: anywhere; user-select: text }
+.pairs > :nth-child(odd) { color: #9fd0ee }
+
+/* Console */
+#log { flex: 1; overflow: auto; border-top: 1px solid var(--line); background: var(--pine); user-select: text }
+.entry { display: flex; gap: 8px; padding: 3px 12px; border-bottom: 1px solid var(--moss-dark); white-space: pre-wrap; overflow-wrap: anywhere }
+.entry > div { flex: 1; min-width: 0 } .entry .src { flex: none; max-width: 35%; color: var(--muted); font: 11px/1.8 "Segoe UI", sans-serif; text-align: right }
+.entry.error { background: #3a2422; color: #ffb9ab } .entry.warning { background: #34301d; color: #f3d58c } .entry.input { color: var(--muted) } .entry.note { color: var(--muted); font-style: italic }
+.entry .count { flex: none; align-self: start; margin-top: 2px; padding: 0 6px; border-radius: 8px; background: var(--line); color: var(--text); font-size: 11px }
+.str { color: #a9dba0 } .num { color: #9fd0ee } .key { color: #d9a6e8 }
+.obj > button { text-align: left; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text } .obj > button::before { content: "▸ "; color: var(--muted) } .obj.open > button::before { content: "▾ " }
+.obj > div { padding-left: 16px } .obj { display: inline-block; vertical-align: top; max-width: 100% }
+#prompt { flex: none; display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-top: 1px solid var(--line) } #prompt span { color: var(--me); font-weight: 700; font-size: 16px; line-height: 24px }
+#prompt textarea { flex: 1; height: auto; max-height: 160px; resize: none; padding: 3px 9px; field-sizing: content }
+#paste { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--raised) } #paste p { flex: 1; color: var(--warn) }
+
+/* Network */
+#requests table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums }
+#requests th { position: sticky; top: 0; background: var(--moss-dark); text-align: left; font-weight: 600; color: var(--muted); padding: 5px 8px } #requests td { padding: 4px 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-top: 1px solid var(--raised) }
+#requests th:nth-child(1) { width: 40% } #requests td:first-child, #requests th:first-child { padding-left: 12px }
+#requests tbody tr:hover, #requests tr.sel { background: var(--raised) } #requests tr.bad td { color: #ffb9ab } #requests tr.shut td { color: var(--muted) }
+#request { position: relative } #request h3, #storage h3 { font-size: 13px; margin: 16px 0 6px } #request h3:first-child { margin-top: 0; padding-right: 36px; overflow-wrap: anywhere; user-select: text }
+#request > .icon { position: absolute; right: 6px; top: 4px }
+#request pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; background: var(--pine); border-radius: 8px; padding: 10px; max-height: 420px; overflow: auto } #request img { max-width: 100%; background: #fff; border-radius: 6px }
+.mask { color: var(--warn); text-align: left }
+.empty { padding: 24px; color: var(--muted); text-align: center }
+
+/* Storage */
+#storage { padding: 4px 12px 16px; overflow: auto; border-top: 1px solid var(--line); display: block } #storage[hidden] { display: none }
+#storage .item { display: flex; align-items: center; gap: 10px; min-height: 32px; border-bottom: 1px solid var(--raised) } #storage .item > :first-child { flex: 2; color: #9fd0ee; overflow-wrap: anywhere } #storage .item > :nth-child(2) { flex: 3; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text }
+#storage input { width: 100% }
